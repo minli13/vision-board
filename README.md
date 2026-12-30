@@ -1,54 +1,83 @@
 # Mandy’s 2027 Vision Board
 
-An interactive scrapbook with six goals, 16 movable Polaroids, 21 goal photos and 10 stickers. Built with HTML, CSS and vanilla JavaScript.
+An interactive digital scrapbook built for Handshake’s **2027 Vision Board Challenge** with OpenAI. Each photo represents one of my 21 goals for the year. Flip a Polaroid to read the handwritten note behind it.
 
-## Run locally
+[Live demo](https://mandys-2027.netlify.app/) · [Getting started](#getting-started) · [Customization](#customization)
 
-Open `index.html` in a modern browser. All assets are local. No installation or build step is needed.
+<a href="https://mandys-2027.netlify.app/">
+  <img src="docs/vision-board.jpg" width="640" alt="Mandy’s 2027 vision board with 16 Polaroids, handwritten captions, washi tape, and stickers on pink grid paper">
+</a>
 
-## Explore the board
+## Features
 
-- Press the red shutter to start. Sound defaults to 50%. Use **Sound on** to mute the intro and board. The music note in the header pauses and resumes playback, with a volume slider on hover or focus.
-- **Skip intro** or Escape opens the board immediately. Music continues if you already started it. Reduced motion skips the flash and shutter sound.
-- Drag photos and stickers, or focus one with Tab and use the arrow keys. Hold Shift for larger steps.
-- Use the circular arrow to read the goals. Scroll inside longer notes.
-- Dots mark photos with more images. Hover or focus the next arrow to cycle through them. The arrow stays visible on touch screens.
-- Use the full-screen button where supported. Escape exits full screen.
-- Wide and narrow layouts remember their own positions during the visit. **Reset board** clears both arrangements and restores the first photo on each card. Reloading starts fresh.
+- **Camera intro** — Press the red shutter to watch a portrait develop, or skip straight to the board.
+- **Interactive Polaroids** — Flip cards to read their goals. Dots mark stacks where you can cycle through multiple photos and notes.
+- **Movable scrapbook pieces** — Rearrange 16 Polaroids and 10 stickers with a mouse, touch, or keyboard.
+- **Responsive layouts** — Desktop and mobile arrangements are tracked separately until you reset or reload the page.
+- **Audio and display controls** — Toggle the lo-fi soundtrack, adjust the volume, or enter full screen. The intro respects reduced-motion preferences.
 
-## Goals
+<details>
+<summary>View all 21 goals by category</summary>
 
-- Programming — learn and build, win a hackathon
-- Exercise — body recomposition, build strength, eat healthier
-- Hobbies — crocheting, reading, chess, drawing
-- Time with friends — concerts, museums, hangouts
-- Career — find internships, apply for jobs
-- Independence — get a driver’s license, build confidence, care for mental health
+| Area | What I’m working toward |
+| --- | --- |
+| Programming | Enter three hackathons, win at least one, finish four personal projects, and learn four new concepts or languages. |
+| Fitness | Strength train three times a week, work up to a 25 lb biceps curl, cook three meals a week, eat on time, and exercise or stretch for 30 minutes three days a week. |
+| Hobbies | Reach 1500+ Elo on Chess.com, crochet a bear and a flower bag, read a book in Japanese, read 12 books in 2027, and spend an hour reading each day. |
+| Friendships | See four movies at the theatre, attend two concerts, plan a Disneyland trip with friends, and visit two museums or galleries. |
+| Career | Land a software engineering internship and find a job as a software engineer. |
+| Independence | Get my license before graduation, drive solo for boba, build a skincare routine, and share at least one photo a month. |
 
-## Add your own photos
+</details>
 
-Edit the `goals` list in `goals.js`. Each frame has a shape (`tall`, `wide` or `square`) and a list of photos with descriptive alt text. Keep similar orientations in each frame and put the cover first.
+## Getting started
 
-For example, a programming card can contain two photos:
+Download or clone the repository and open [index.html](index.html) in a modern browser. The project uses HTML, CSS, and vanilla JavaScript. All assets are bundled locally, so no installation or build step is required.
 
-```js
-photos: [
-  { src: "assets/web/hackathon.webp", alt: "A team working on laptops" },
-  { src: "assets/web/code-desk.webp", alt: "A desk with a coding project" }
-]
+### Controls
+
+| Action | Control |
+| --- | --- |
+| Move a card or sticker | Drag it, or focus it with Tab and use the arrow keys. Hold Shift for larger steps. |
+| Flip a card | Select the circular arrow next to its caption. |
+| Cycle photos | Hover over a stack or use Tab to reveal the next arrow. On touchscreens, the arrow stays visible. |
+| Adjust sound | Use the intro sound toggle or the music button in the header. Hover over or focus the music button to reveal the volume slider. |
+| Skip the intro or exit full screen | Press Escape. |
+| Restore the initial layout and photos | Select **Reset board**. |
+
+## Project structure
+
+```text
+vision-board/
+├── assets/       Photos, audio, fonts, and illustrations
+├── docs/         README screenshot
+├── index.html    Page structure and camera illustration
+├── styles.css    Layout, typography, and animations
+├── goals.js      Photo collections and personal goals
+├── startup.js    Camera intro, audio, and title animation
+└── board.js      Card rendering, movement, and controls
 ```
 
-## Publishing and credits
+## Customization
 
-Publish the contents of this folder with `index.html` at the site root. Keep original JPEGs private. The public files use resized WebP copies with orientation applied and metadata removed. Check replacement images for location data before publishing.
+To add a photo to an existing Polaroid, save a WebP copy in `assets/web/` and add an entry to the frame’s `photos` array in [goals.js](goals.js). The first photo is the cover. Match the frame’s orientation (`tall`, `wide`, or `square`) and remove location metadata before publishing.
 
-Personal portrait provided by Mandy. Goal photography from [Pexels](https://www.pexels.com/license/). Gaegu is the handwritten font. Patrick Hand and Caprasimo are fallback fonts. All three are bundled under the SIL Open Font License with licenses in `assets/fonts/`.
+```js
+{
+  src: "assets/web/hackathon.webp",
+  alt: "Team working together on laptops",
+  goal: "3 hackathons",
+  note: "Compete in all 3 and win at least 1."
+}
+```
 
-## Files
+## Deployment
 
-- `index.html` — page structure
-- `styles.css` — wall, frames and responsive styling
-- `goals.js` — goals, photos and frame shapes
-- `startup.js` — camera intro, portrait transition and title animation
-- `board.js` — layout, movement, controls and reset
-- `assets/` — web photos, font files, camera icon and wall texture
+Netlify publishes the repository root when changes are pushed to `main`. The [live site](https://mandys-2027.netlify.app/) is the version linked in the Handshake submission.
+
+## Credits
+
+- **Design and development** — Mandy, with OpenAI Codex
+- **Photography** — Personal portrait provided by Mandy and goal photos from [Pexels](https://www.pexels.com/license/)
+- **Audio** — Original music and sound effects generated with OpenAI Sound
+- **Typography** — Gaegu, Patrick Hand, and Caprasimo, distributed under the [SIL Open Font License](assets/fonts/)
