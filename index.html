@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eee7df" />
+  <title>Mandy’s 2027 Vision Board</title>
+  <link rel="icon" href="assets/camera.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="goals.js" defer></script>
+  <script src="startup.js" defer></script>
+  <script src="board.js" defer></script>
+</head>
+<body>
+  <audio id="music" src="assets/audio/music.mp3" preload="metadata" loop></audio>
+  <audio id="snap" src="assets/audio/snap.mp3" preload="auto"></audio>
+  <audio id="paper-flip" src="assets/audio/flip.mp3" preload="auto"></audio>
+  <dialog id="startup" aria-label="Mandy’s 2027 photo intro">
+    <div class="camera-scene">
+      <svg class="camera" viewBox="0 0 300 210" aria-hidden="true">
+        <defs>
+          <linearGradient id="shell" x2="0" y2="1">
+            <stop stop-color="#fff9e9"/><stop offset="1" stop-color="#f1dbc9"/>
+          </linearGradient>
+          <radialGradient id="glass" cx=".35" cy=".3">
+            <stop stop-color="#836b8c"/><stop offset="1" stop-color="#282334"/>
+          </radialGradient>
+        </defs>
+        <g stroke="#644555" stroke-width="3" stroke-linejoin="round">
+          <rect x="48" y="6" width="44" height="20" rx="7" fill="#da8596"/>
+          <rect x="14" y="16" width="272" height="187" rx="24" fill="#b26881"/>
+          <rect x="14" y="16" width="272" height="153" rx="23" fill="url(#shell)"/>
+          <path d="M14 91H286V151H14Z" fill="#e9a2ad"/>
+          <rect x="34" y="33" width="64" height="36" rx="8" fill="#f8e5bb"/>
+          <path d="M41 43H91M41 51H91M41 59H91" stroke="#fffaf1"/>
+          <rect x="220" y="32" width="45" height="36" rx="9" fill="#46354a"/>
+          <path d="M229 51V41H243" stroke="#d5bcd1" fill="none"/>
+          <circle cx="58" cy="120" r="16" fill="#c55972"/>
+          <circle cx="150" cy="98" r="59" fill="#fff8e9"/>
+          <circle cx="150" cy="98" r="48" fill="#544357"/>
+          <circle cx="150" cy="98" r="37" fill="url(#glass)"/>
+          <circle cx="150" cy="98" r="20" fill="#221d2c"/>
+          <rect x="36" y="175" width="228" height="18" rx="9" fill="#382a39"/>
+        </g>
+        <circle cx="136" cy="83" r="8" fill="#fff" opacity=".78"/>
+        <circle cx="161" cy="111" r="4" fill="#fcdadd"/>
+        <path d="M245 134C209 109 238 99 245 113C252 99 281 109 245 134" fill="#fff7e4"/>
+        <rect class="flash" x="35" y="34" width="62" height="34" rx="7" fill="white"/>
+      </svg>
+      <button id="capture" type="button" aria-label="Press the shutter to start" autofocus></button>
+      <div class="capture-hint" aria-hidden="true">
+        <svg viewBox="0 0 300 250" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 237C-30 225 -40 118 32 120m-13 -9 13 9 -14 9"/>
+        </svg>
+        Click to start!
+      </div>
+      <div class="print-slot">
+        <div class="print">
+          <img src="assets/web/mandy.webp" alt="Mandy" fetchpriority="high">
+          <span>Mandy’s 2027</span>
+        </div>
+      </div>
+    </div>
+    <button class="reset" type="button" id="intro-sound" aria-label="Intro sound" aria-pressed="true">♫ Sound on</button>
+    <button class="reset skip" type="button">Skip intro →</button>
+  </dialog>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>Mandy’s 2027</span></div>
+    <div class="header-right"><span class="edition">Personal collection <span> / </span> 2027</span>
+      <div class="music-controls">
+        <button id="music-toggle" class="reset" type="button" aria-label="Background music" aria-pressed="false" title="Play music">♫</button>
+        <div class="volume-panel">
+          <input id="music-volume" type="range" min="0" max="100" value="100" aria-label="Music volume">
+        </div>
+      </div>
+      <button id="fullscreen" class="reset fullscreen" type="button" aria-label="Enter full screen" title="Enter full screen" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>
+          <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>
+        </svg>
+      </button>
+      <button id="reset" class="reset"><span aria-hidden="true">↺</span> Reset board</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span class="line"></span> A personal vision board <span class="line"></span></div>
+      <div class="title-row">
+        <h1>2027 <em>Vision Board</em></h1>
+        <div class="portrait"><span class="tape lilac" aria-hidden="true"></span></div>
+      </div>
+      <p>Six goals for the year I’m building.</p>
+      <div class="instructions"><span><b aria-hidden="true">✥</b> Drag to arrange</span><i></i><span><b aria-hidden="true">↻</b> Flip for goals</span><i></i><span><b aria-hidden="true">→</b> Cycle photos</span></div>
+    </section>
+    <section class="wall" aria-label="Interactive vision board">
+      <div class="board" id="board">
+        <span class="sticker sparkle s1" role="group" tabindex="0" aria-label="Gold sparkle sticker. Use arrow keys to move.">✦</span>
+        <span class="sticker flower s2" role="group" tabindex="0" aria-label="Pink flower sticker. Use arrow keys to move.">✿</span>
+        <span class="sticker sparkle s3" role="group" tabindex="0" aria-label="Twinkle sticker. Use arrow keys to move.">✧</span>
+        <span class="sticker heart s4" role="group" tabindex="0" aria-label="Pink heart sticker. Use arrow keys to move.">♥</span>
+        <span class="sticker flower s5" role="group" tabindex="0" aria-label="Sage flower sticker. Use arrow keys to move.">✿</span>
+        <span class="sticker sparkle s6" role="group" tabindex="0" aria-label="Little star sticker. Use arrow keys to move.">✦</span>
+        <span class="sticker heart s7" role="group" tabindex="0" aria-label="Heart outline sticker. Use arrow keys to move.">♡</span>
+        <span class="sticker s8" role="group" tabindex="0" aria-label="Bow sticker. Use arrow keys to move.">🎀</span>
+        <span class="sticker s9" role="group" tabindex="0" aria-label="Cherries sticker. Use arrow keys to move.">🍒</span>
+        <span class="sticker s10" role="group" tabindex="0" aria-label="Butterfly sticker. Use arrow keys to move.">🦋</span>
+      </div>
+    </section>
+  </main>
+  <footer><span>Made with intention</span><span>✦ &nbsp; 2027</span></footer>
+  <div class="sr-only" id="status" role="status" aria-live="polite"></div>
+</body>
+</html>
